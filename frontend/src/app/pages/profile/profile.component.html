@@ -1,0 +1,46 @@
+<div class="page-header">
+  <h1>Company Profile</h1>
+  <p>View and manage your company details</p>
+  <div class="header-actions">
+    <a routerLink="/profile/edit" class="btn btn-primary">Edit Profile</a>
+  </div>
+</div>
+
+@if (loading) {
+  <p class="loading">Loading…</p>
+} @else if (error) {
+  <p class="error">{{ error }}</p>
+} @else if (profile) {
+  <div class="card view-card">
+    <div class="view-grid">
+      <div class="view-row">
+        <span class="view-label">Company Name</span>
+        <span class="view-value">{{ profile.companyName }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Email</span>
+        <span class="view-value">{{ profile.email }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Mobile Number</span>
+        <span class="view-value">{{ profile.mobileNumber || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Address</span>
+        <span class="view-value">{{ profile.address || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">GST Number</span>
+        <span class="view-value">{{ profile.gstNumber || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Contact Person</span>
+        <span class="view-value">{{ profile.contactPerson || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Created</span>
+        <span class="view-value">{{ profile.createdAt ? (profile.createdAt | date:'medium') : '—' }}</span>
+      </div>
+    </div>
+  </div>
+}

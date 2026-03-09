@@ -1,0 +1,6 @@
+.page-header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.header-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+.view-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+.view-row { display: flex; gap: 1rem; }
+.view-label { min-width: 120px; color: var(--text-secondary); }
+.view-value { font-weight: 500; }

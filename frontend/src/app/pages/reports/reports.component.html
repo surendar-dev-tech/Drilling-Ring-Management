@@ -1,0 +1,131 @@
+<div class="page-header">
+  <h1>Reports</h1>
+  <p>Daily production, monthly summary, and rig performance</p>
+</div>
+<div class="nav-tabs">
+  <a [class.active]="tab === 'daily'" (click)="setTab('daily')">Daily Production</a>
+  <a [class.active]="tab === 'monthly'" (click)="setTab('monthly')">Monthly Summary</a>
+  <a [class.active]="tab === 'rig'" (click)="setTab('rig')">Rig Performance</a>
+</div>
+
+@switch (tab) {
+  @case ('daily') {
+    <div class="card">
+      <div class="form-inline">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="dailyDate" (change)="loadDaily()" />
+      </div>
+      @if (dailyLoading) {
+        <p class="muted">Loading…</p>
+      } @else if (dailyReport) {
+        <h4>Summary</h4>
+        <p>Total Meter: {{ dailyReport.summary.totalMeterToday | number:'1.2-2' }} · Diesel Consumed: {{ dailyReport.summary.totalDieselConsumed | number:'1.2-2' }} · Holes: {{ dailyReport.summary.totalHolesDrilled }} · Remaining Diesel: {{ dailyReport.summary.remainingDiesel | number:'1.2-2' }}</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rig</th>
+              <th>Date</th>
+              <th>Total Meter</th>
+              <th>Holes</th>
+              <th>Consumed HSD</th>
+              <th>Balance HSD</th>
+              <th>UM HSD</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of dailyReport.entries; track e.id) {
+              <tr>
+                <td>{{ e.rigNumber }}</td>
+                <td>{{ e.date }}</td>
+                <td>{{ e.totalMeter ?? '–' }}</td>
+                <td>{{ e.totalHoles ?? '–' }}</td>
+                <td>{{ e.dieselCalculation?.consumedHsd ?? '–' }}</td>
+                <td>{{ e.dieselCalculation?.balanceHsd ?? '–' }}</td>
+                <td>{{ e.umHsd != null ? (e.umHsd | number:'1.2-2') : '–' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+  @case ('monthly') {
+    <div class="card">
+      <div class="form-inline">
+        <label>Year</label>
+        <input type="number" [(ngModel)]="monthYear" (change)="loadMonthly()" min="2020" max="2030" class="input-year" />
+        <label class="label-month">Month</label>
+        <input type="number" [(ngModel)]="monthMonth" (change)="loadMonthly()" min="1" max="12" class="input-month" />
+      </div>
+      @if (monthlyLoading) {
+        <p class="muted">Loading…</p>
+      } @else if (monthlyReport) {
+        <h4>Summary for {{ monthMonth }}/{{ monthYear }}</h4>
+        <p>Total Meters: {{ monthlyReport.totalMeters | number:'1.2-2' }} · Total Diesel: {{ monthlyReport.totalDieselConsumed | number:'1.2-2' }} · Total Holes: {{ monthlyReport.totalHoles }}</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rig</th>
+              <th>Date</th>
+              <th>Total Meter</th>
+              <th>Holes</th>
+              <th>Consumed HSD</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of monthlyReport.entries; track e.id) {
+              <tr>
+                <td>{{ e.rigNumber }}</td>
+                <td>{{ e.date }}</td>
+                <td>{{ e.totalMeter ?? '–' }}</td>
+                <td>{{ e.totalHoles ?? '–' }}</td>
+                <td>{{ e.dieselCalculation?.consumedHsd ?? '–' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+  @case ('rig') {
+    <div class="card">
+      <div class="form-inline">
+        <label>Rig</label>
+        <select [(ngModel)]="selectedRigId" (change)="loadRigReport()">
+          <option [ngValue]="null">Select rig</option>
+          @for (r of rigs; track r.id) {
+            <option [ngValue]="r.id">{{ r.rigNumber }}</option>
+          }
+        </select>
+      </div>
+      @if (rigLoading) {
+        <p class="muted">Loading…</p>
+      } @else if (rigReport) {
+        <h4>{{ rigReport.rig.rigNumber }} – Summary</h4>
+        <p>Total Meter: {{ rigReport.summary.totalMeterToday | number:'1.2-2' }} · Diesel Consumed: {{ rigReport.summary.totalDieselConsumed | number:'1.2-2' }} · Holes: {{ rigReport.summary.totalHolesDrilled }} · Remaining Diesel: {{ rigReport.summary.remainingDiesel | number:'1.2-2' }}</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Total Meter</th>
+              <th>Holes</th>
+              <th>Consumed HSD</th>
+              <th>UM HSD</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of rigReport.recentEntries; track e.id) {
+              <tr>
+                <td>{{ e.date }}</td>
+                <td>{{ e.totalMeter ?? '–' }}</td>
+                <td>{{ e.totalHoles ?? '–' }}</td>
+                <td>{{ e.dieselCalculation?.consumedHsd ?? '–' }}</td>
+                <td>{{ e.umHsd != null ? (e.umHsd | number:'1.2-2') : '–' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+}

@@ -1,0 +1,128 @@
+<div class="page-header">
+  <h1>Daily Entry Details</h1>
+  <p>Read-only view of saved entry</p>
+  <div class="header-actions">
+    <a routerLink="/daily-entry" class="btn btn-primary">Back to List</a>
+  </div>
+</div>
+
+@if (loading) {
+  <p class="loading">Loading…</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else if (entry) {
+  <div class="view-card card">
+    <section class="view-section">
+      <h3>Date &amp; Rig</h3>
+      <div class="view-row">
+        <span class="view-label">Date</span>
+        <span class="view-value">{{ entry.date }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Rig</span>
+        <span class="view-value">{{ entry.rigNumber }}</span>
+      </div>
+    </section>
+
+    @if (entry.machineMeterEntries && entry.machineMeterEntries.length > 0) {
+      <section class="view-section">
+        <h3>Machine Meters</h3>
+        @for (m of entry.machineMeterEntries; track m.id) {
+          <div class="machine-view card">
+            <h4>{{ m.machineName }}</h4>
+            <div class="view-grid">
+              <div class="view-row">
+                <span class="view-label">Previous Meter</span>
+                <span class="view-value">{{ formatNum(m.previousMeter) }}</span>
+              </div>
+              <div class="view-row">
+                <span class="view-label">Current Meter</span>
+                <span class="view-value">{{ formatNum(m.currentMeter) }}</span>
+              </div>
+              <div class="view-row">
+                <span class="view-label">Running Hours</span>
+                <span class="view-value">{{ formatNum(m.runningHours) }}</span>
+              </div>
+              <div class="view-row">
+                <span class="view-label">Diesel Used</span>
+                <span class="view-value">{{ formatNum(m.dieselUsed) }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <section class="view-section">
+      <h3>Production</h3>
+      <div class="view-grid">
+        <div class="view-row">
+          <span class="view-label">Previous UM Meter</span>
+          <span class="view-value">{{ formatNum(entry.previousUmMeter) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Today UM Meter</span>
+          <span class="view-value">{{ formatNum(entry.todayUmMeter) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">UM Meter</span>
+          <span class="view-value">{{ formatNum(entry.umMeter) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Previous OB Meter</span>
+          <span class="view-value">{{ formatNum(entry.previousObMeter) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Today OB</span>
+          <span class="view-value">{{ formatNum(entry.todayOb) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">OB Meter</span>
+          <span class="view-value">{{ formatNum(entry.obMeter) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Previous Coal Meter</span>
+          <span class="view-value">{{ formatNum(entry.previousCoalMeter) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Today Coal</span>
+          <span class="view-value">{{ formatNum(entry.todayCoal) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Coal Meter</span>
+          <span class="view-value">{{ formatNum(entry.coalMeter) }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-section">
+      <h3>Diesel</h3>
+      <div class="view-grid">
+        <div class="view-row">
+          <span class="view-label">Previous HSD</span>
+          <span class="view-value">{{ formatNum(entry.previousHsd) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">New HSD</span>
+          <span class="view-value">{{ formatNum(entry.newHsd) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Available HSD</span>
+          <span class="view-value">{{ formatNum(entry.availableHsd) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Consumed HSD</span>
+          <span class="view-value">{{ formatNum(entry.consumedHsd) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Remaining HSD</span>
+          <span class="view-value">{{ formatNum(entry.remainingHsd) }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">UM HSD</span>
+          <span class="view-value">{{ formatNum(entry.umHsd) }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+}

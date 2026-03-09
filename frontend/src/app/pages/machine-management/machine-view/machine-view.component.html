@@ -1,0 +1,34 @@
+<div class="page-header">
+  <h1>Machine Details</h1>
+  <p>Read-only view of machine</p>
+  <div class="header-actions">
+    <a [routerLink]="['/machines/edit', machine?.id]" class="btn btn-primary">Edit</a>
+    <a routerLink="/machines" class="btn btn-secondary">Back to List</a>
+  </div>
+</div>
+
+@if (loading) {
+  <p class="loading">Loading…</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else if (machine) {
+  <div class="view-card card">
+    <section class="view-section">
+      <h3>Machine</h3>
+      <div class="view-grid">
+        <div class="view-row">
+          <span class="view-label">Machine Name</span>
+          <span class="view-value">{{ machine.machineName }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Rig</span>
+          <span class="view-value">{{ machine.rigNumber ?? machine.rigId ?? '—' }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">HSD factor (per hour)</span>
+          <span class="view-value">{{ machine.rpm ?? '—' }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+}

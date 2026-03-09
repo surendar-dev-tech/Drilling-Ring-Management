@@ -1,0 +1,46 @@
+<div class="page-header">
+  <h1>Rig Management</h1>
+  <p>Add and manage drilling rigs</p>
+</div>
+<div class="card form-card">
+  <h3 class="card-title">Add Rig</h3>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Rig Number</label>
+      <input type="text" formControlName="rigNumber" placeholder="e.g. RIG-01" />
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <input type="text" formControlName="location" placeholder="Site or location" />
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving">Add Rig</button>
+    @if (errorMessage) {
+      <span class="error">{{ errorMessage }}</span>
+    }
+  </form>
+</div>
+<div class="card">
+  <h3 class="card-title">Rigs</h3>
+  @if (loading) {
+    <p class="loading">Loading…</p>
+  } @else if (rigs.length === 0) {
+    <p class="muted">No rigs yet. Add one above.</p>
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rig Number</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rigs; track r.id) {
+          <tr>
+            <td>{{ r.rigNumber }}</td>
+            <td>{{ r.location || '–' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

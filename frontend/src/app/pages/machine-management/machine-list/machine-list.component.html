@@ -1,0 +1,67 @@
+<div class="page-header">
+  <h1>Machines</h1>
+  <p>View and manage machines and assign them to rigs</p>
+  <div class="header-actions">
+    <a routerLink="/machines/add" class="btn btn-primary">Add New Machine</a>
+  </div>
+</div>
+
+<section class="list-section">
+  <h2>Machine List</h2>
+  @if (loadError) {
+    <div class="card load-error">
+      <p class="error-message">{{ loadError }}</p>
+      <button type="button" class="btn btn-primary" (click)="loadMachines()">Retry</button>
+    </div>
+  } @else if (loading) {
+    <div class="card loading-state">
+      <p>Loading machines…</p>
+    </div>
+  } @else {
+    <div class="table-wrapper card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Machine</th>
+            <th>Rig</th>
+            <th>HSD factor</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of machines; track m.id) {
+            <tr>
+              <td>{{ m.machineName }}</td>
+              <td>{{ m.rigNumber ?? m.rigId ?? '—' }}</td>
+              <td>{{ m.rpm ?? '—' }}</td>
+              <td class="actions">
+                <a [routerLink]="['/machines/view', m.id]" class="btn btn-sm btn-secondary">View</a>
+                <a [routerLink]="['/machines/edit', m.id]" class="btn btn-sm btn-secondary">Edit</a>
+                <button type="button" class="btn btn-sm btn-danger" (click)="confirmDelete(m)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">
+                No machines yet. Use <a routerLink="/machines/add">Add New Machine</a> to create one.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+@if (showDeleteConfirm && machineToDelete) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal card" (click)="$event.stopPropagation()">
+      <h3>Delete machine?</h3>
+      <p>Delete machine <strong>{{ machineToDelete.machineName }}</strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" (click)="deleteMachine()">Delete</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+}

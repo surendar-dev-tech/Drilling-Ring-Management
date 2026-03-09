@@ -1,0 +1,78 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 { margin: 0; }
+.page-header p { margin: 0.25rem 0 0 0; width: 100%; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.date-label { margin: 0; }
+.date-input { width: auto; }
+
+.section-title {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+}
+
+.charts-section {
+  margin-top: 2rem;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.chart-card {
+  overflow: hidden;
+}
+
+.chart-card-full {
+  grid-column: 1 / -1;
+}
+
+.chart-container {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.widget-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.widget-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.loading {
+  color: var(--text-secondary);
+}
+
+.entries-card {
+  margin-top: 1.5rem;
+}
+
+.entries-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+}

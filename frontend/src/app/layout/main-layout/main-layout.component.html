@@ -1,0 +1,55 @@
+<div class="app-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a routerLink="/dashboard" class="logo">Drilling Rig</a>
+      <button type="button" class="sidebar-toggle" (click)="toggleSidebar()" [attr.aria-label]="sidebarCollapsed ? 'Expand menu' : 'Collapse menu'">
+        <span class="icon">{{ sidebarCollapsed ? '→' : '←' }}</span>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a routerLink="/daily-entry" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }" class="nav-item">
+        <span class="nav-icon">📋</span>
+        <span class="nav-text">Daily Entry</span>
+      </a>
+      <a routerLink="/rigs" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🔧</span>
+        <span class="nav-text">Rigs</span>
+      </a>
+      <a routerLink="/machines" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-text">Machines</span>
+      </a>
+      <a routerLink="/employees" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span class="nav-text">Employees</span>
+      </a>
+      <a routerLink="/reports" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Reports</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a routerLink="/profile" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">🏢</span>
+        <span class="nav-text">Profile</span>
+      </a>
+      <a routerLink="/settings" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-text">Settings</span>
+      </a>
+      <button type="button" class="nav-item nav-item-button" (click)="logout()">
+        <span class="nav-icon">🚪</span>
+        <span class="nav-text">Logout</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="company-name" [title]="user?.companyName">{{ user?.companyName }}</span>
+    </div>
+  </aside>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

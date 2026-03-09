@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h1>Employee Details</h1>
+  <p>Read-only view</p>
+  <div class="header-actions">
+    <a [routerLink]="['/employees/edit', employee?.id]" class="btn btn-primary">Edit</a>
+    <a routerLink="/employees" class="btn btn-secondary">Back to List</a>
+  </div>
+</div>
+
+@if (loading) {
+  <p class="loading">Loading…</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else if (employee) {
+  <div class="card view-card">
+    <div class="view-grid">
+      <div class="view-row">
+        <span class="view-label">Name</span>
+        <span class="view-value">{{ employee.employeeName }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Employee ID</span>
+        <span class="view-value">{{ employee.employeeId || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Email</span>
+        <span class="view-value">{{ employee.email || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Mobile</span>
+        <span class="view-value">{{ employee.mobileNumber || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Role</span>
+        <span class="view-value">{{ employee.role || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Assigned Rig</span>
+        <span class="view-value">{{ employee.assignedRigNumber || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Joining Date</span>
+        <span class="view-value">{{ employee.joiningDate || '—' }}</span>
+      </div>
+      <div class="view-row">
+        <span class="view-label">Status</span>
+        <span class="view-value">{{ employee.status || '—' }}</span>
+      </div>
+    </div>
+  </div>
+}

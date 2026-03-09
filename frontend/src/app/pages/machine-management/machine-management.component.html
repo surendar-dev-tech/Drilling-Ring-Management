@@ -1,0 +1,58 @@
+<div class="page-header">
+  <h1>Machine Management</h1>
+  <p>Add machines and assign them to rigs</p>
+</div>
+<div class="card form-card">
+  <h3 class="card-title">Add Machine</h3>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Machine Name</label>
+      <input type="text" formControlName="machineName" placeholder="e.g. Hitachi, Doosan, Atlas" />
+    </div>
+    <div class="form-group">
+      <label>Rig</label>
+      <select formControlName="rigId">
+        <option value="">Select rig</option>
+        @for (r of rigs; track r.id) {
+          <option [value]="r.id">{{ r.rigNumber }}</option>
+        }
+      </select>
+    </div>
+    <div class="form-group">
+      <label>HSD consumption factor (per hour)</label>
+      <input type="number" step="0.01" formControlName="rpm" placeholder="e.g. 8 for Hitachi, 40 for Doosan" />
+      <span class="hint">Used as: diesel_used = running_hours × this value</span>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving">Add Machine</button>
+    @if (errorMessage) {
+      <span class="error">{{ errorMessage }}</span>
+    }
+  </form>
+</div>
+<div class="card">
+  <h3 class="card-title">Machines</h3>
+  @if (loading) {
+    <p class="loading">Loading…</p>
+  } @else if (machines.length === 0) {
+    <p class="muted">No machines yet. Add one above.</p>
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Machine</th>
+          <th>Rig</th>
+          <th>HSD factor</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of machines; track m.id) {
+          <tr>
+            <td>{{ m.machineName }}</td>
+            <td>{{ m.rigId }}</td>
+            <td>{{ m.rpm ?? '–' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

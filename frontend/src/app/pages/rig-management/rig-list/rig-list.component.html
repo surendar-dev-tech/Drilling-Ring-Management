@@ -1,0 +1,65 @@
+<div class="page-header">
+  <h1>Rigs</h1>
+  <p>View and manage drilling rigs</p>
+  <div class="header-actions">
+    <a routerLink="/rigs/add" class="btn btn-primary">Add New Rig</a>
+  </div>
+</div>
+
+<section class="list-section">
+  <h2>Rig List</h2>
+  @if (loadError) {
+    <div class="card load-error">
+      <p class="error-message">{{ loadError }}</p>
+      <button type="button" class="btn btn-primary" (click)="loadRigs()">Retry</button>
+    </div>
+  } @else if (loading) {
+    <div class="card loading-state">
+      <p>Loading rigs…</p>
+    </div>
+  } @else {
+    <div class="table-wrapper card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rig Number</th>
+            <th>Location</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rigs; track r.id) {
+            <tr>
+              <td>{{ r.rigNumber }}</td>
+              <td>{{ r.location || '—' }}</td>
+              <td class="actions">
+                <a [routerLink]="['/rigs/view', r.id]" class="btn btn-sm btn-secondary">View</a>
+                <a [routerLink]="['/rigs/edit', r.id]" class="btn btn-sm btn-secondary">Edit</a>
+                <button type="button" class="btn btn-sm btn-danger" (click)="confirmDelete(r)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="empty">
+                No rigs yet. Use <a routerLink="/rigs/add">Add New Rig</a> to create one.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+@if (showDeleteConfirm && rigToDelete) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal card" (click)="$event.stopPropagation()">
+      <h3>Delete rig?</h3>
+      <p>Delete rig <strong>{{ rigToDelete.rigNumber }}</strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" (click)="deleteRig()">Delete</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+}

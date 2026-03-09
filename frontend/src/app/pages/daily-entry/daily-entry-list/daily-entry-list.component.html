@@ -1,0 +1,79 @@
+<div class="page-header">
+  <h1>Daily Entry</h1>
+  <p>View and manage daily drilling and diesel entries</p>
+  <div class="header-actions">
+    <a routerLink="/daily-entry/add" class="btn btn-primary">Add New Entry</a>
+  </div>
+</div>
+
+<section class="list-section">
+  <h2>Daily Entry List</h2>
+  @if (loadError) {
+    <div class="card load-error">
+      <p class="error-message">{{ loadError }}</p>
+      <button type="button" class="btn btn-primary" (click)="loadEntries()">Retry</button>
+    </div>
+  } @else if (loading) {
+    <div class="card loading-state">
+      <p>Loading entries…</p>
+    </div>
+  } @else {
+    <div class="table-wrapper card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Rig</th>
+            <th>Holes</th>
+            <th>Meter</th>
+            <th>UM</th>
+            <th>OB</th>
+            <th>Coal</th>
+            <th>Consumed HSD</th>
+            <th>Remaining HSD</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of entries; track e.id) {
+            <tr>
+              <td>{{ e.date }}</td>
+              <td>{{ e.rigNumber }}</td>
+              <td>{{ e.totalHoles ?? '—' }}</td>
+              <td>{{ e.totalMeter != null ? (e.totalMeter | number:'1.2-2') : '—' }}</td>
+              <td>{{ e.todayUmMeter != null ? (e.todayUmMeter | number:'1.2-2') : '—' }}</td>
+              <td>{{ e.todayOb != null ? (e.todayOb | number:'1.2-2') : '—' }}</td>
+              <td>{{ e.todayCoal != null ? (e.todayCoal | number:'1.2-2') : '—' }}</td>
+              <td>{{ e.consumedHsd != null ? (e.consumedHsd | number:'1.2-2') : '—' }}</td>
+              <td>{{ e.remainingHsd != null ? (e.remainingHsd | number:'1.2-2') : '—' }}</td>
+              <td class="actions">
+                <a [routerLink]="['/daily-entry/view', e.id]" class="btn btn-sm btn-secondary">View</a>
+                <a [routerLink]="['/daily-entry/edit', e.id]" class="btn btn-sm btn-secondary">Edit</a>
+                <button type="button" class="btn btn-sm btn-danger" (click)="confirmDelete(e)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="10" class="empty">
+                No entries yet. Use <a routerLink="/daily-entry/add">Add New Entry</a> to create one.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+@if (showDeleteConfirm && entryToDelete) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal card" (click)="$event.stopPropagation()">
+      <h3>Delete entry?</h3>
+      <p>Delete daily entry for <strong>{{ entryToDelete.rigNumber }}</strong> on <strong>{{ entryToDelete.date }}</strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" (click)="deleteEntry()">Delete</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+}

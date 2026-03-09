@@ -1,0 +1,82 @@
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>Today's production and diesel overview</p>
+  <div class="header-actions">
+    <label class="date-label">Date:</label>
+    <input type="date" [value]="selectedDate" (change)="onDateChange($event)" class="form-input date-input" />
+  </div>
+</div>
+
+@if (loading) {
+  <p class="loading">Loading…</p>
+} @else if (summary) {
+  <div class="widgets grid-2">
+    <div class="card widget">
+      <span class="widget-label">Total Meter Today</span>
+      <span class="widget-value">{{ summary.totalMeterToday | number:'1.2-2' }}</span>
+    </div>
+    <div class="card widget">
+      <span class="widget-label">Total Diesel Consumed</span>
+      <span class="widget-value">{{ summary.totalDieselConsumed | number:'1.2-2' }}</span>
+    </div>
+    <div class="card widget">
+      <span class="widget-label">Total Holes Drilled</span>
+      <span class="widget-value">{{ summary.totalHolesDrilled }}</span>
+    </div>
+    <div class="card widget">
+      <span class="widget-label">Remaining Diesel</span>
+      <span class="widget-value">{{ summary.remainingDiesel | number:'1.2-2' }}</span>
+    </div>
+  </div>
+}
+
+@if (chartData) {
+  <div class="charts-section">
+    <h2 class="section-title">Charts (last 7 days)</h2>
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <div class="chart-container">
+          <canvas #chartProduction></canvas>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-container">
+          <canvas #chartDiesel></canvas>
+        </div>
+      </div>
+      <div class="card chart-card chart-card-full">
+        <div class="chart-container">
+          <canvas #chartRig></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+@if (summary && entries.length > 0) {
+  <div class="card entries-card">
+    <h3 class="entries-title">Entries for {{ selectedDate }}</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rig</th>
+          <th>Total Meter</th>
+          <th>Holes</th>
+          <th>Consumed HSD</th>
+          <th>Balance HSD</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of entries; track e.id) {
+          <tr>
+            <td>{{ e.rigNumber }}</td>
+            <td>{{ e.totalMeter ?? '-' }}</td>
+            <td>{{ e.totalHoles ?? '-' }}</td>
+            <td>{{ e.dieselCalculation?.consumedHsd ?? '-' }}</td>
+            <td>{{ e.dieselCalculation?.balanceHsd ?? '-' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

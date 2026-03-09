@@ -1,0 +1,41 @@
+.form-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-inline input,
+.form-inline select {
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.input-year {
+  width: 80px;
+}
+
+.input-month {
+  width: 60px;
+}
+
+.label-month {
+  margin-left: 1rem;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.nav-tabs a {
+  cursor: pointer;
+}
+
+h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}

@@ -1,0 +1,27 @@
+.form-card {
+  max-width: 480px;
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+}
+
+.loading,
+.muted {
+  color: var(--text-secondary);
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-left: 0.5rem;
+}
+
+.hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}

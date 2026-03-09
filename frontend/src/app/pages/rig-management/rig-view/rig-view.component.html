@@ -1,0 +1,30 @@
+<div class="page-header">
+  <h1>Rig Details</h1>
+  <p>Read-only view of rig</p>
+  <div class="header-actions">
+    <a [routerLink]="['/rigs/edit', rig?.id]" class="btn btn-primary">Edit</a>
+    <a routerLink="/rigs" class="btn btn-secondary">Back to List</a>
+  </div>
+</div>
+
+@if (loading) {
+  <p class="loading">Loading…</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else if (rig) {
+  <div class="view-card card">
+    <section class="view-section">
+      <h3>Rig</h3>
+      <div class="view-grid">
+        <div class="view-row">
+          <span class="view-label">Rig Number</span>
+          <span class="view-value">{{ rig.rigNumber }}</span>
+        </div>
+        <div class="view-row">
+          <span class="view-label">Location</span>
+          <span class="view-value">{{ rig.location || '—' }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+}

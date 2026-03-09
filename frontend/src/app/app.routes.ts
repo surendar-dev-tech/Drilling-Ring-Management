@@ -1,0 +1,30 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: 'login', loadComponent: () => import('./pages/auth/login/login.component').then(m => m.LoginComponent) },
+  { path: 'register', loadComponent: () => import('./pages/auth/register/register.component').then(m => m.RegisterComponent) },
+  { path: 'dashboard', loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent), canActivate: [authGuard] },
+  { path: 'daily-entry/add', loadComponent: () => import('./pages/daily-entry/daily-entry-form/daily-entry-form.component').then(m => m.DailyEntryFormComponent), canActivate: [authGuard] },
+  { path: 'daily-entry/edit/:id', loadComponent: () => import('./pages/daily-entry/daily-entry-form/daily-entry-form.component').then(m => m.DailyEntryFormComponent), canActivate: [authGuard] },
+  { path: 'daily-entry/view/:id', loadComponent: () => import('./pages/daily-entry/daily-entry-view/daily-entry-view.component').then(m => m.DailyEntryViewComponent), canActivate: [authGuard] },
+  { path: 'daily-entry', loadComponent: () => import('./pages/daily-entry/daily-entry-list/daily-entry-list.component').then(m => m.DailyEntryListComponent), canActivate: [authGuard] },
+  { path: 'rigs/add', loadComponent: () => import('./pages/rig-management/rig-form/rig-form.component').then(m => m.RigFormComponent), canActivate: [authGuard] },
+  { path: 'rigs/edit/:id', loadComponent: () => import('./pages/rig-management/rig-form/rig-form.component').then(m => m.RigFormComponent), canActivate: [authGuard] },
+  { path: 'rigs/view/:id', loadComponent: () => import('./pages/rig-management/rig-view/rig-view.component').then(m => m.RigViewComponent), canActivate: [authGuard] },
+  { path: 'rigs', loadComponent: () => import('./pages/rig-management/rig-list/rig-list.component').then(m => m.RigListComponent), canActivate: [authGuard] },
+  { path: 'machines/add', loadComponent: () => import('./pages/machine-management/machine-form/machine-form.component').then(m => m.MachineFormComponent), canActivate: [authGuard] },
+  { path: 'machines/edit/:id', loadComponent: () => import('./pages/machine-management/machine-form/machine-form.component').then(m => m.MachineFormComponent), canActivate: [authGuard] },
+  { path: 'machines/view/:id', loadComponent: () => import('./pages/machine-management/machine-view/machine-view.component').then(m => m.MachineViewComponent), canActivate: [authGuard] },
+  { path: 'machines', loadComponent: () => import('./pages/machine-management/machine-list/machine-list.component').then(m => m.MachineListComponent), canActivate: [authGuard] },
+  { path: 'reports', loadComponent: () => import('./pages/reports/reports.component').then(m => m.ReportsComponent), canActivate: [authGuard] },
+  { path: 'profile', loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent), canActivate: [authGuard] },
+  { path: 'profile/edit', loadComponent: () => import('./pages/profile/profile-edit/profile-edit.component').then(m => m.ProfileEditComponent), canActivate: [authGuard] },
+  { path: 'settings', loadComponent: () => import('./pages/settings/settings.component').then(m => m.SettingsComponent), canActivate: [authGuard] },
+  { path: 'employees', loadComponent: () => import('./pages/employees/employee-list/employee-list.component').then(m => m.EmployeeListComponent), canActivate: [authGuard] },
+  { path: 'employees/add', loadComponent: () => import('./pages/employees/employee-form/employee-form.component').then(m => m.EmployeeFormComponent), canActivate: [authGuard] },
+  { path: 'employees/edit/:id', loadComponent: () => import('./pages/employees/employee-form/employee-form.component').then(m => m.EmployeeFormComponent), canActivate: [authGuard] },
+  { path: 'employees/view/:id', loadComponent: () => import('./pages/employees/employee-view/employee-view.component').then(m => m.EmployeeViewComponent), canActivate: [authGuard] },
+  { path: '**', redirectTo: 'dashboard' },
+];

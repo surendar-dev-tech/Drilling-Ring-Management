@@ -1,0 +1,174 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.page-header p {
+  margin: 0.25rem 0 0 0;
+  width: 100%;
+}
+
+.header-actions {
+  margin-left: auto;
+}
+
+.form-card {
+  max-width: 800px;
+  margin-bottom: 2rem;
+}
+
+.form-title {
+  margin: 0 0 1rem 0;
+  font-size: 1.125rem;
+}
+
+.form-section {
+  margin: 1.25rem 0;
+}
+
+.section-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-group {
+  min-width: 140px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.5rem;
+}
+
+input.readonly,
+input[readonly] {
+  background: var(--bg-muted, #f1f5f9);
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.875rem;
+}
+
+.machine-block {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+}
+
+.machine-block h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9375rem;
+}
+
+.list-section {
+  margin-top: 2rem;
+}
+
+.list-section h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.data-table th {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.data-table td.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.data-table td.empty {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  max-width: 400px;
+  padding: 1.5rem;
+}
+
+.modal h3 {
+  margin: 0 0 0.75rem 0;
+}
+
+.modal p {
+  margin: 0 0 1rem 0;
+  font-size: 0.9375rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}

@@ -1,0 +1,77 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.header-actions {
+  margin-left: auto;
+}
+
+.form-card {
+  max-width: 800px;
+}
+
+.form-section {
+  margin: 1.25rem 0;
+}
+
+.section-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-group {
+  min-width: 140px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.label-hint {
+  font-weight: normal;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.form-group .form-input {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-actions a {
+  text-decoration: none;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.875rem;
+}
+
+.machine-block {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+}
+
+.machine-block h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9375rem;
+}
